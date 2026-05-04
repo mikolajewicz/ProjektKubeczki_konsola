@@ -138,14 +138,6 @@ void Tcup::print_coe_vol()
 }
 
 
-
-
-
-
-
-
-
-
 void Tcup::define_vol_percentage(Tsubstance substance, double volume_percentage)
 {
 	int count = substances.size();
@@ -206,14 +198,6 @@ void Tcup::define_vol_percentage(std::string name, double volume_percentage)
 		this->define_vol_percentage(substancje[_id], volume_percentage);
 	}
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -278,5 +262,26 @@ void Tcup::define_mass_percentage(std::string name, double mass_percentage)
 	if (_id >= 0)
 	{
 		this->define_mass_percentage(substancje[_id], mass_percentage);
+	}
+}
+
+void Tcup::przelej(Tcup cup, double volume_in_ml) 
+{
+	int count = cup.substances.size();
+	double total_volume = 0;
+
+	for (int i = 0; i < count; i++)
+	{
+		total_volume = total_volume + cup.volumes[i];
+	}
+
+	double vol_coe = volume_in_ml / (total_volume * 1e6);
+	//
+	//cout << total_volume << "\n";
+	//cout << vol_coe;
+
+	for (int i = 0; i < count; i++)
+	{
+		this->add(cup.substances[i], cup.volumes[i] * 1e6 * vol_coe);
 	}
 }

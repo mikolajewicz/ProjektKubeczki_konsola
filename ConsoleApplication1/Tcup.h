@@ -17,6 +17,7 @@ public:
 	void print_coe_vol();
 	void define_vol_percentage(Tsubstance substance, double volume_in_ml);
 	void define_vol_percentage(std::string name, double volume_in_ml);
+	void przelej(Tcup cup, double volume_in_ml);
 
 	void define_mass_percentage(Tsubstance substance, double volume_in_ml);
 	void define_mass_percentage(std::string name, double volume_in_ml);
