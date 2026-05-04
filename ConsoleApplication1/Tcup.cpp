@@ -265,7 +265,7 @@ void Tcup::define_mass_percentage(std::string name, double mass_percentage)
 	}
 }
 
-void Tcup::przelej(Tcup cup, double volume_in_ml) 
+void Tcup::przelej(Tcup& cup, double volume_in_ml) 
 {
 	int count = cup.substances.size();
 	double total_volume = 0;
@@ -283,5 +283,11 @@ void Tcup::przelej(Tcup cup, double volume_in_ml)
 	for (int i = 0; i < count; i++)
 	{
 		this->add(cup.substances[i], cup.volumes[i] * 1e6 * vol_coe);
+		cup.subtract(i, vol_coe);
 	}
+}
+
+void Tcup::subtract(int indeks, double vol_coe) 
+{
+	volumes[indeks] -= volumes[indeks] * vol_coe;
 }

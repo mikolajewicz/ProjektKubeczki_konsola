@@ -21,17 +21,18 @@ int main()
 	kubek1.add("wino", 50);
 	kubek1.add("wino", 100);
 
-	//kubek1.show();
+	kubek1.show();
 
 	kubek1.define_vol_percentage("woda", 10);
 	kubek1.define_vol_percentage("krew", 50);
 
-	//kubek1.print_coe_vol();
-	//kubek1.print_coe_mass();
+	kubek1.print_coe_vol();
+	kubek1.print_coe_mass();
 	kubek1.show();
 
 	Tcup kubek2;
-	kubek2.przelej(kubek1, 200);
+	kubek2.przelej(kubek1, 100);
+	kubek1.show();
 	kubek2.show();
 
 
